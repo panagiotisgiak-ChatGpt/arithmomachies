@@ -33,6 +33,8 @@
 .history-empty{padding:12px 0;font-size:.87rem;color:var(--muted)}
 #historyMore{margin-top:8px}
 @media(max-width:390px){.history-row{grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr) minmax(0,.9fr);gap:5px;padding:8px 6px}.history-row .metric{font-size:.98rem}.history-row .date{font-size:.81rem}.history-row .detail{font-size:.68rem}.stat{padding:7px 5px}}
+/* Disable vertical pull-to-refresh; ordinary scrolling and horizontal gestures remain available. */
+html,body{overscroll-behavior-y:none}
 </style>
 </head>
 <body>
@@ -155,7 +157,61 @@ function setStorage(k,v){try{localStorage.setItem("arithmomachies."+k,JSON.strin
 sound=getStorage("sound",true);level=Math.max(0,Math.min(2,Number(getStorage("level",1))||0));let records=getStorage("records",[0,0,0]);if(!Array.isArray(records)||records.length!==3)records=[0,0,0];
 function playTone(kind){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();let notes=kind==="success"?[440,587,740]:kind==="bad"?[240,185]:kind==="time"?[380,290,220]:[520];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.09;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.10,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.09)})}catch{}}
 function updateSound(){ $("sound").textContent=sound?"🔊":"🔇";$("sound").setAttribute("aria-pressed",String(sound))}
-let gameId=null,elapsedMs=0,clockStart=null,historyLimit=8,sessionHistory=[],storageFailed=false;
+let gameId=null,elapsedMs=0,clockStart=null,historyLimit=8,sessionHistory=[],storageFailed=false,lastResultTimed=false;
+const activeGameKey="arithmomachies.activeGame.v1";
+function clearActiveGame(){try{sessionStorage.removeItem(activeGameKey)}catch{}}
+function saveActiveGame(){
+ if(mode==="home"||!gameId||!puzzle)return;
+ try{
+  const packed={...puzzle,map:[...puzzle.map].map(([k,c])=>[k,{v:c.v,dirs:[...c.dirs]}])};
+  sessionStorage.setItem(activeGameKey,JSON.stringify({
+    gameId,mode,level,stage,score,elapsedMs,clockStart,deadline,lastResultTimed,
+    puzzle:packed,placements:[...placements],locked:[...locked],marks:[...marks],
+    selCell,selTile,solved,speedQ,answers,qi,
+    feedback:$("feedback").textContent,feedbackClass:$("feedback").className
+  }));
+ }catch{} // Παλιότεροι browsers ή ιδιωτική περιήγηση μπορεί να μπλοκάρουν την αποθήκευση.
+}
+function restoreActiveGame(){
+ try{
+  const raw=sessionStorage.getItem(activeGameKey);if(!raw)return false;
+  const g=JSON.parse(raw);
+  if(!g||!["cross","ready","speed","result"].includes(g.mode)||typeof g.gameId!=="string"||
+    !Number.isInteger(g.level)||g.level<0||g.level>2||!Number.isInteger(g.stage)||g.stage<1||
+    !Number.isFinite(g.score)||!Number.isFinite(g.elapsedMs)||g.elapsedMs<0||
+    !g.puzzle||!Array.isArray(g.puzzle.map)||!Array.isArray(g.puzzle.blanks)||!Array.isArray(g.puzzle.tiles))throw Error("Invalid saved game");
+  if((g.mode==="speed"||g.mode==="result")&&
+    (!Array.isArray(g.speedQ)||!g.speedQ.length||!Array.isArray(g.answers)||g.answers.length!==g.speedQ.length||
+     !Number.isInteger(g.qi)||g.qi<0||g.qi>=g.speedQ.length||!Number.isFinite(g.deadline)))throw Error("Invalid saved questions");
+  const restoredPuzzle={...g.puzzle,map:new Map(g.puzzle.map.map(([k,c])=>[k,{v:c.v,dirs:new Set(c.dirs)}]))};
+  const restoredPlacements=new Map(g.placements),restoredLocked=new Set(g.locked),restoredMarks=new Map(g.marks);
+  gameId=g.gameId;level=g.level;stage=g.stage;score=g.score;elapsedMs=g.elapsedMs;
+  clockStart=Number.isFinite(g.clockStart)?g.clockStart:null;deadline=g.deadline;
+  lastResultTimed=!!g.lastResultTimed;puzzle=restoredPuzzle;placements=restoredPlacements;
+  locked=restoredLocked;marks=restoredMarks;selCell=g.selCell;selTile=g.selTile;solved=!!g.solved;
+  speedQ=g.speedQ||[];answers=g.answers||[];qi=g.qi||0;
+  choose(level);
+  if(g.mode==="cross"){
+    if(solved)clockStart=null;
+    else if(clockStart===null)clockStart=Date.now();
+    $("leveltag").textContent=configs[level].name;
+    $("feedback").textContent=g.feedback||"";$("feedback").className=g.feedbackClass||"feedback";
+    $("crossNext").hidden=!solved;show("cross");drawCross();
+  }else if(g.mode==="ready"){
+    clockStart=null;$("readyTime").textContent=configs[level].seconds+"″";
+    $("readyLevel").textContent=configs[level].name;show("ready");
+  }else if(g.mode==="speed"){
+    if(clockStart===null)clockStart=deadline-configs[level].seconds*1000;
+    show("speed");drawSpeed();tick();
+    if(mode==="speed")interval=setInterval(tick,100);
+  }else{
+    clockStart=null;show("result");renderSpeedResult(lastResultTimed);
+  }
+  saveActiveGame();return true;
+ }catch{
+  clearActiveGame();clearInterval(interval);interval=0;gameId=null;clockStart=null;score=0;stage=1;elapsedMs=0;show("home");return false;
+ }
+}
 function formatDuration(ms){let n=Math.max(0,Math.floor(ms/1000)),m=Math.floor(n/60),s=n%60;return m+"′ "+String(s).padStart(2,"0")+"″"}
 function elapsedAt(now=Date.now()){return elapsedMs+(clockStart===null?0:Math.max(0,now-clockStart))}
 function drawElapsed(){$("elapsed").textContent=formatDuration(elapsedAt())}
@@ -195,7 +251,7 @@ function stats(){$("stage").textContent=stage;$("score").textContent=score;updat
 function show(m){mode=m;$("home").hidden=m!=="home";$("play").hidden=m==="home";$("back").hidden=m==="home";for(let id of ["cross","ready","speed","result"])$(id).hidden=m!==id;if(m!=="home"){stats();drawElapsed()}else renderHistory();window.scrollTo(0,0)}
 function choose(l){level=l;setStorage("level",l);document.querySelectorAll(".level").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===l)));$("recordHome").textContent="Ρεκόρ "+configs[l].name.toLowerCase()+" επιπέδου: "+(records[l]||0)+" βαθμοί";}
 function begin(){stage=1;score=0;gameId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);elapsedMs=0;clockStart=null;playTone("tap");newCross()}
-function newCross(){puzzle=generateCross(level,stage);placements=new Map;locked=new Set;marks=new Map;selCell=null;selTile=null;solved=false;$("leveltag").textContent=configs[level].name;$("feedback").textContent="";$("feedback").className="feedback";$("crossNext").hidden=true;show("cross");drawCross();startClock()}
+function newCross(){puzzle=generateCross(level,stage);placements=new Map;locked=new Set;marks=new Map;selCell=null;selTile=null;solved=false;$("leveltag").textContent=configs[level].name;$("feedback").textContent="";$("feedback").className="feedback";$("crossNext").hidden=true;show("cross");startClock();drawCross()}
 function drawCross(){
  let p=puzzle,board=$("board");board.style.setProperty("--cols",p.width);board.style.setProperty("--max-board",(p.width*47)+"px");
  let font=p.width>11?"clamp(10px,2.9vw,20px)":p.width>9?"clamp(13px,4vw,22px)":"clamp(14px,4.6vw,24px)";board.style.setProperty("--cell-font",font);board.innerHTML="";
@@ -208,7 +264,7 @@ function drawCross(){
  board.appendChild(el)}
  let bank=$("bank");bank.innerHTML="";
  p.tiles.forEach((n,i)=>{let b=document.createElement("button");b.type="button";b.className="tile"+(used.has(i)?" used":"")+(selTile===i?" selected":"");b.textContent=n;b.disabled=used.has(i)||solved;b.setAttribute("aria-label","Πλακίδιο "+n);b.onclick=()=>tileClick(i);bank.appendChild(b)});
- $("fillCount").textContent=placements.size+" / "+p.blanks.length;$("clear").disabled=solved||placements.size===locked.size;$("hint").disabled=solved||locked.size>=p.blanks.length;$("check").disabled=solved||placements.size===0;
+ $("fillCount").textContent=placements.size+" / "+p.blanks.length;$("clear").disabled=solved||placements.size===locked.size;$("hint").disabled=solved||locked.size>=p.blanks.length;$("check").disabled=solved||placements.size===0;saveActiveGame();
 }
 function resetMark(k){if(!locked.has(k))marks.delete(k)}
 function place(k,i){if(solved||locked.has(k))return;for(let [other,t] of placements)if(t===i&&other!==k){if(locked.has(other))return;placements.delete(other);resetMark(other)}placements.set(k,i);resetMark(k);selCell=null;selTile=null;$("feedback").textContent="";playTone("tap");drawCross()}
@@ -221,20 +277,29 @@ function checkCross(){if(solved)return;let correct=0;for(let k of puzzle.blanks)
 function giveHint(){if(solved)return;let eligible=puzzle.blanks.filter(k=>!locked.has(k)&&!isCorrect(k));if(!eligible.length){checkCross();return}let k=selCell&&eligible.includes(selCell)?selCell:pick(eligible);let needed=puzzle.map.get(k).v;
  let i=puzzle.tiles.findIndex((v,i)=>v===needed&&![...placements.values()].includes(i));
  if(i<0){let found=[...placements].find(([other,t])=>!locked.has(other)&&!isCorrect(other)&&puzzle.tiles[t]===needed);if(!found)return;i=found[1];placements.delete(found[0]);resetMark(found[0])}
- placements.set(k,i);locked.add(k);marks.set(k,"correct");selCell=null;selTile=null;drawCross();$("feedback").className="feedback";$("feedback").textContent="Συμπληρώθηκε ένα κελί. Δεν δίνει βαθμούς.";playTone("tap");if(puzzle.blanks.every(isCorrect))checkCross()}
-function clearCross(){for(let k of [...placements.keys()])if(!locked.has(k)){placements.delete(k);marks.delete(k)}selCell=null;selTile=null;drawCross();$("feedback").textContent=""}
-function readySpeed(){stage++;$("readyTime").textContent=configs[level].seconds+"″";$("readyLevel").textContent=configs[level].name;show("ready")}
-function startSpeed(){speedQ=questions(level,configs[level].count);answers=Array(speedQ.length).fill("");qi=0;deadline=Date.now()+configs[level].seconds*1000;show("speed");drawSpeed();startClock(deadline-configs[level].seconds*1000);tick();clearInterval(interval);interval=setInterval(tick,100);playTone("tap")}
+ placements.set(k,i);locked.add(k);marks.set(k,"correct");selCell=null;selTile=null;drawCross();$("feedback").className="feedback";$("feedback").textContent="Συμπληρώθηκε ένα κελί. Δεν δίνει βαθμούς.";playTone("tap");if(puzzle.blanks.every(isCorrect))checkCross();else saveActiveGame()}
+function clearCross(){for(let k of [...placements.keys()])if(!locked.has(k)){placements.delete(k);marks.delete(k)}selCell=null;selTile=null;drawCross();$("feedback").textContent="";saveActiveGame()}
+function readySpeed(){stage++;$("readyTime").textContent=configs[level].seconds+"″";$("readyLevel").textContent=configs[level].name;show("ready");saveActiveGame()}
+function startSpeed(){speedQ=questions(level,configs[level].count);answers=Array(speedQ.length).fill("");qi=0;deadline=Date.now()+configs[level].seconds*1000;show("speed");startClock(deadline-configs[level].seconds*1000);drawSpeed();tick();clearInterval(interval);if(mode==="speed")interval=setInterval(tick,100);playTone("tap")}
 function tick(){if(mode!=="speed")return;let remaining=Math.max(0,deadline-Date.now()),secs=Math.ceil(remaining/1000);$("time").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");$("timebar").style.width=(remaining/(configs[level].seconds*1000)*100)+"%";$("timerbox").classList.toggle("urgent",secs<=10);if(remaining<=0)endSpeed(true)}
-function drawSpeed(){let q=speedQ[qi];$("qcount").textContent="Πράξη "+(qi+1)+" / "+speedQ.length;$("expression").innerHTML=q.html+' <span>=</span>';$("answer").textContent=answers[qi]||"?";$("answer").classList.toggle("empty",!answers[qi]);$("answeredCount").textContent=answers.filter(v=>v!=="").length+" / "+answers.length+" απαντήσεις";$("prev").disabled=qi===0;$("next").textContent=qi===answers.length-1?"Τελευταία →":"Καταχώριση →";$("skip").disabled=qi===answers.length-1;let dots=$("dots");dots.innerHTML="";answers.forEach((a,i)=>{let b=document.createElement("button");b.className="dot"+(a!==""?" entered":"")+(qi===i?" active":"");b.textContent=i+1;b.setAttribute("aria-label","Πράξη "+(i+1)+(a!==""?", απαντημένη":""));b.onclick=()=>jump(i);dots.appendChild(b)})}
+function drawSpeed(){let q=speedQ[qi];$("qcount").textContent="Πράξη "+(qi+1)+" / "+speedQ.length;$("expression").innerHTML=q.html+' <span>=</span>';$("answer").textContent=answers[qi]||"?";$("answer").classList.toggle("empty",!answers[qi]);$("answeredCount").textContent=answers.filter(v=>v!=="").length+" / "+answers.length+" απαντήσεις";$("prev").disabled=qi===0;$("next").textContent=qi===answers.length-1?"Τελευταία →":"Καταχώριση →";$("skip").disabled=qi===answers.length-1;let dots=$("dots");dots.innerHTML="";answers.forEach((a,i)=>{let b=document.createElement("button");b.className="dot"+(a!==""?" entered":"")+(qi===i?" active":"");b.textContent=i+1;b.setAttribute("aria-label","Πράξη "+(i+1)+(a!==""?", απαντημένη":""));b.onclick=()=>jump(i);dots.appendChild(b)});saveActiveGame()}
 function activeSpeed(){if(mode!=="speed")return false;if(Date.now()>=deadline){endSpeed(true);return false}return true}
 function enterDigit(d){if(!activeSpeed())return;let a=answers[qi];if(d==="del")a=a.slice(0,-1);else if(d==="clear")a="";else if(a.length<5)a=(a==="0"?"":a)+d;answers[qi]=a;drawSpeed()}
 function jump(i){if(!activeSpeed())return;qi=Math.max(0,Math.min(answers.length-1,i));drawSpeed()}
 function forward(){if(!activeSpeed())return;if(qi<answers.length-1)jump(qi+1);else{let first=answers.findIndex(a=>a==="");if(first>=0)jump(first);else endSpeed(false)}}
-function endSpeed(timed){if(mode!=="speed")return;clearInterval(interval);interval=0;if(!$("overlay").hidden)closeModal();let right=0,wrong=0,empty=0;speedQ.forEach((q,i)=>{if(answers[i]==="")empty++;else if(Number(answers[i])===q.r)right++;else wrong++});let points=right*10;score+=points;stopClock(timed?Math.min(Date.now(),deadline):Date.now());saveCheckpoint();show("result");$("resultTitle").textContent=timed?"Τέλος χρόνου!":"Ολοκλήρωσες την πίστα!";$("earned").textContent="+"+points+" βαθμοί";$("right").textContent=right;$("wrong").textContent=wrong;$("unanswered").textContent=empty;let review=$("review");review.innerHTML="";speedQ.forEach((q,i)=>{let ok=answers[i]!==""&&Number(answers[i])===q.r;let row=document.createElement("div");row.className="reviewrow "+(ok?"ok":answers[i]!==""?"no":"");row.innerHTML='<span>'+q.html+' = <b>'+q.r+'</b></span><span class="chosen">'+(ok?'✓ '+answers[i]:answers[i]===""?"—":'✗ '+answers[i])+'</span>';review.appendChild(row)});playTone(timed?"time":right>0?"success":"bad")}
+function speedCounts(){let right=0,wrong=0,empty=0;speedQ.forEach((q,i)=>{if(answers[i]==="")empty++;else if(Number(answers[i])===q.r)right++;else wrong++});return {right,wrong,empty,points:right*10}}
+function renderSpeedResult(timed){const {right,wrong,empty,points}=speedCounts();$("resultTitle").textContent=timed?"Τέλος χρόνου!":"Ολοκλήρωσες την πίστα!";$("earned").textContent="+"+points+" βαθμοί";$("right").textContent=right;$("wrong").textContent=wrong;$("unanswered").textContent=empty;let review=$("review");review.innerHTML="";speedQ.forEach((q,i)=>{let ok=answers[i]!==""&&Number(answers[i])===q.r;let row=document.createElement("div");row.className="reviewrow "+(ok?"ok":answers[i]!==""?"no":"");row.innerHTML='<span>'+q.html+' = <b>'+q.r+'</b></span><span class="chosen">'+(ok?'✓ '+answers[i]:answers[i]===""?"—":'✗ '+answers[i])+'</span>';review.appendChild(row)});}
+function endSpeed(timed){
+ if(mode!=="speed")return;
+ clearInterval(interval);interval=0;if(! $("overlay").hidden)closeModal();
+ const {right,points}=speedCounts();score+=points;
+ stopClock(timed?Math.min(Date.now(),deadline):Date.now());lastResultTimed=timed;
+ saveCheckpoint();show("result");renderSpeedResult(timed);saveActiveGame();
+ playTone(timed?"time":right>0?"success":"bad");
+}
 function openModal(title,txt,fn,ok="Εντάξει"){$("modalTitle").textContent=title;$("modalText").textContent=txt;$("okModal").textContent=ok;modalAction=fn;$("overlay").hidden=false;$("cancelModal").focus()}
 function closeModal(){$("overlay").hidden=true;modalAction=null}
-function requestQuit(){openModal("Λήξη παιχνιδιού;","Συνολικοί βαθμοί: "+score+". Το σκορ και ο χρόνος έως την τελευταία ολοκληρωμένη πίστα έχουν καταγραφεί. Η μη ολοκληρωμένη πίστα θα χαθεί.",()=>{clearInterval(interval);interval=0;clockStart=null;gameId=null;show("home");choose(level)},"Ναι, έξοδος")}
+function requestQuit(){openModal("Λήξη παιχνιδιού;","Συνολικοί βαθμοί: "+score+". Το σκορ και ο χρόνος έως την τελευταία ολοκληρωμένη πίστα έχουν καταγραφεί. Η μη ολοκληρωμένη πίστα θα χαθεί.",()=>{clearInterval(interval);interval=0;clockStart=null;gameId=null;clearActiveGame();show("home");choose(level)},"Ναι, έξοδος")}
 $("levels").onclick=e=>{let b=e.target.closest("[data-level]");if(b)choose(+b.dataset.level)};
 $("start").onclick=begin;$("sound").onclick=()=>{sound=!sound;setStorage("sound",sound);updateSound();if(sound)playTone("tap")};$("back").onclick=requestQuit;$("quit").onclick=requestQuit;$("clear").onclick=clearCross;$("check").onclick=checkCross;$("hint").onclick=giveHint;$("crossNext").onclick=readySpeed;$("speedStart").onclick=startSpeed;$("prev").onclick=()=>jump(qi-1);$("next").onclick=forward;$("skip").onclick=()=>jump(qi+1);$("finish").onclick=()=>openModal("Ολοκλήρωση πίστας;","Θα βαθμολογηθούν οι απαντήσεις που έχεις ήδη καταχωρίσει.",()=>endSpeed(false),"Ολοκλήρωση");$("resultNext").onclick=()=>{stage++;newCross()};$("cancelModal").onclick=closeModal;$("okModal").onclick=()=>{let fn=modalAction;closeModal();if(fn)fn()};
 ["1","2","3","4","5","6","7","8","9","clear","0","del"].forEach(k=>{let b=document.createElement("button");b.textContent=k==="clear"?"C":k==="del"?"⌫":k;b.className=k==="clear"||k==="del"?"edit":"";b.setAttribute("aria-label",k==="clear"?"Καθαρισμός":k==="del"?"Διαγραφή":k);b.onclick=()=>enterDigit(k);$("keypad").appendChild(b)});
@@ -242,10 +307,11 @@ document.addEventListener("keydown",e=>{if(!$("overlay").hidden){if(e.key==="Esc
 $("historyToggle").onclick=()=>{let body=$("historyBody"),open=body.hidden;body.hidden=!open;$("historyToggle").textContent=open?"Απόκρυψη ↑":"Προβολή ↓";$("historyToggle").setAttribute("aria-expanded",String(open));if(open){historyLimit=8;renderHistory()}};
 $("historyLevel").onchange=$("historySort").onchange=()=>{historyLimit=8;renderHistory()};
 $("historyMore").onclick=()=>{historyLimit+=12;renderHistory()};
-document.addEventListener("visibilitychange",()=>{if(mode==="speed")tick();if(mode==="home")renderHistory()});
+document.addEventListener("visibilitychange",()=>{if(mode==="speed")tick();if(mode==="home")renderHistory();else saveActiveGame()});
+window.addEventListener("pagehide",saveActiveGame);
 window.addEventListener("storage",e=>{if(e.key==="arithmomachies.history"&&mode==="home")renderHistory()});
 setInterval(()=>{if(clockStart!==null)drawElapsed()},500);
-updateSound();choose(level);renderHistory();
+updateSound();choose(level);renderHistory();restoreActiveGame();
 </script>
 <script>
 // Εγκατάσταση PWA: το παιχνίδι παραμένει λειτουργικό σαν απλό HTML.
