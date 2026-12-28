@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a74716"><title>Αριθμομαχίες</title>
+<style>
+:root{--ink:#392515;--muted:#73513a;--bg:#FFB74D;--paper:#fff0d6;--orange:#a74716;--orange2:#d36b24;--line:#d7ad81;--green:#246745;--bad:#a42d26;--shadow:0 12px 32px #60340919}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#FFB74D}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation;border:0;border-radius:12px;min-height:44px;font-weight:750;color:var(--ink);background:#f9deb5;box-shadow:0 2px 0 #9d5a2520;transition:background .12s,transform .12s}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d5e92;outline-offset:2px}button:disabled{opacity:.42;cursor:default;transform:none}.primary{background:var(--orange);color:white;box-shadow:0 3px 0 #74320d}.accent{background:#e8bc78}.ghost{background:transparent;box-shadow:none;border:1px solid #c99463}.tiny{min-height:34px;padding:5px 10px;font-size:.84rem}.wide{width:100%}.wrap{max-width:760px;margin:auto;padding:12px 13px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:clamp(1.05rem,3.8vw,1.42rem);letter-spacing:-.04em}.logo{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:var(--orange);color:#fff3dd;font-size:24px;line-height:1}.top-actions{display:flex;gap:5px}.screen[hidden]{display:none}.panel{background:var(--paper);border:1px solid #deb383;border-radius:20px;box-shadow:var(--shadow);padding:clamp(13px,3vw,24px);margin-bottom:13px}.home{padding:clamp(19px,5vw,36px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.04;letter-spacing:-.065em;font-weight:950}h2{font-size:clamp(1.35rem,4.6vw,1.85rem);line-height:1.15;letter-spacing:-.035em}h3{font-size:1.02rem}p{color:var(--muted)}.lead{margin-top:11px;max-width:42ch}.hero-visual{display:flex;align-items:center;gap:8px;margin:20px 0 15px;justify-content:center;flex-wrap:wrap}.hero-visual span{width:clamp(43px,11vw,61px);height:clamp(43px,11vw,61px);display:grid;place-items:center;background:#f1c579;border:1px solid #ce9754;border-radius:10px;font-size:clamp(1.4rem,5vw,2rem);font-weight:850;box-shadow:0 3px 0 #d9a25c;color:var(--ink)}.hero-visual span:last-child{background:#dce7be;border:2px dashed #7b9859;color:#37603f}.section-label{font-size:.92rem;font-weight:800;margin:20px 0 8px}.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.level{padding:12px 5px;text-align:center;border:2px solid transparent;line-height:1.3}.level small{display:block;color:var(--muted);font-weight:500;margin-top:3px;font-size:.74rem}.level[aria-pressed=true]{border-color:var(--orange);background:#f3c67f;box-shadow:0 2px 0 #b76224}.home .primary{margin-top:16px;font-size:1.13rem;min-height:53px}.records{margin-top:14px;color:var(--muted);font-size:.84rem;text-align:center}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}.info p{font-size:.86rem;margin-top:4px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:11px}.stat{background:#f9e4c4;border:1px solid #dcb284;border-radius:12px;padding:8px 10px;overflow:hidden}.stat small{display:block;color:var(--muted);font-size:.72rem;font-weight:700}.stat strong{font-size:clamp(1rem,4.1vw,1.36rem);line-height:1.2;font-variant-numeric:tabular-nums}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.leveltag{color:var(--muted);font-weight:800;font-size:.78rem;white-space:nowrap}.hinttext{font-size:.87rem;margin:5px 0 13px}.gridwrap{display:flex;justify-content:center;padding:7px 0 12px}.board{display:grid;gap:2px;width:100%;max-width:var(--max-board);grid-template-columns:repeat(var(--cols),minmax(0,1fr));align-content:start}.cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;border-radius:4px;font-weight:850;font-size:var(--cell-font);line-height:1;border:1px solid #cd9a65;background:#f5cf90;padding:0;box-shadow:none;font-variant-numeric:tabular-nums;position:relative}.cell.op{background:#fce0ac;color:#8a501b;font-weight:700}.cell.blank{background:#fff7e7;border:1.5px dashed #b4753c;color:#8b5125;cursor:pointer}.cell.blank.filled{background:#f2deb6;border:1px solid #b4753c;color:#593416}.cell.blank.selected{outline:3px solid #a34a15;outline-offset:-2px;background:#ffe8b7}.cell.blank.correct{background:#d8e9bf;border:1px solid #6b9551;color:var(--green)}.cell.blank.wrong{background:#f5cec3;border:2px solid #c44935;color:var(--bad)}.cell.blank.hinted{background:#dce7db;border:1px solid #6d947e;color:#255b43}.cell.spacer{visibility:hidden}.banklabel{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:.82rem;font-weight:800;color:var(--muted)}.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:6px}.tile{background:#dfe9c7;border:1px solid #9db17d;color:#305735;min-height:43px;padding:4px;font-size:1.17rem;line-height:1.1;box-shadow:0 2px 0 #9ab078}.tile.selected{outline:3px solid #275c3c;background:#c4dda0;outline-offset:-3px}.tile.used{opacity:.27;box-shadow:none;cursor:default}.actions{display:flex;gap:8px;align-items:stretch;margin-top:14px}.actions button{flex:1;padding:8px 5px;font-size:.87rem}.feedback{min-height:24px;margin-top:11px;font-size:.88rem;font-weight:650;color:var(--muted)}.feedback.good{color:var(--green)}.feedback.bad{color:var(--bad)}.progress{height:8px;background:#e6c6a0;border-radius:10px;overflow:hidden;margin:6px 0 15px}.progress>div{height:100%;background:#c66a2c;transition:width .2s}.timerbox{display:flex;align-items:center;gap:10px;margin-top:7px}.timerbox strong{font-size:1.6rem;letter-spacing:-.04em;min-width:75px;line-height:1;font-variant-numeric:tabular-nums}.timerbox .progress{flex:1;margin:0;height:10px}.timerbox.urgent strong{color:var(--bad)}.timerbox.urgent .progress>div{background:var(--bad)}.question{margin:12px 0 10px;background:#f9dfb5;border:1px solid #dfb279;border-radius:15px;text-align:center;padding:12px 8px}.qcount{font-size:.8rem;color:var(--muted);font-weight:750}.expr{font-size:clamp(1.46rem,6.1vw,2.4rem);font-weight:870;letter-spacing:-.045em;line-height:1.5;overflow-wrap:anywhere;min-height:2em;display:flex;align-items:center;justify-content:center;gap:.22em;flex-wrap:wrap;margin:8px 0}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.12;text-align:center;font-size:.82em;letter-spacing:0;padding:0 .04em}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .12em .08em}.frac>span:last-child{padding:.06em .12em 0}.ans{display:inline-block;min-width:110px;max-width:100%;min-height:45px;padding:3px 14px;border:2px solid #b67a43;background:#fff2db;border-radius:10px;color:#45270e;font-size:1.6rem;font-weight:850;line-height:1.4;font-variant-numeric:tabular-nums}.ans.empty{color:#99744c}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}.keypad button{min-height:47px;font-size:1.3rem;background:#f6d8a8;border:1px solid #e0b380}.keypad button.edit{font-size:1rem;background:#efcba1}.nav{display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:6px;margin:10px 0}.nav button{font-size:.86rem;padding:5px}.dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(28px,1fr));gap:4px;margin:12px 0 0}.dot{border-radius:8px;min-height:32px;padding:2px;font-size:.76rem;box-shadow:none;background:#f3d9b2}.dot.entered{background:#d9e7bd;color:#285d3b}.dot.active{outline:2px solid #a74716;outline-offset:-2px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 0}.resultbox{border-radius:12px;background:#f5dcad;padding:12px 5px;text-align:center}.resultbox strong{display:block;font-size:1.65rem;line-height:1.1}.resultbox small{font-size:.79rem;color:var(--muted)}.resultbox.good{background:#dce9c7;color:var(--green)}.resultbox.bad{background:#f4d1c5;color:var(--bad)}.review{display:grid;gap:4px;max-height:345px;overflow:auto;margin:10px 0 15px}.reviewrow{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:7px 8px;background:#fce5c0;border-radius:8px;font-size:.88rem}.reviewrow.ok{color:var(--green)}.reviewrow.no{color:var(--bad)}.reviewrow .frac{font-size:.95em}.reviewrow .chosen{font-size:.82rem;text-align:right}.summary-score{font-size:2.4rem;font-weight:900;color:var(--orange);line-height:1;margin:12px 0}.footerlinks{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem}.overlay{position:fixed;inset:0;background:#351d12a0;display:grid;place-items:center;padding:20px;z-index:10}.overlay[hidden]{display:none}.modal{width:min(100%,400px);background:var(--paper);padding:22px;border-radius:18px;box-shadow:0 18px 65px #30150566}.modal p{margin:9px 0 15px}.modal .actions{margin-top:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:390px){.wrap{padding:8px 8px 20px}.panel{padding:11px}.home{padding:18px}.top{gap:4px}.top-actions{gap:3px}.tiny{padding:4px 7px}.bank{grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:5px}.tile{min-height:39px}.board{gap:1px}.keypad{gap:5px}.keypad button{min-height:43px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Ατομικό ιστορικό και χρόνος παρτίδας */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:8px 7px}.stat small{white-space:nowrap;font-size:clamp(.65rem,2.4vw,.77rem)}
+.stat strong{font-size:clamp(.9rem,3.8vw,1.3rem)}
+.history-panel{padding:16px}.history-panel h2{font-size:1.35rem}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.history-filters{display:flex;gap:7px;margin:12px 0 8px;align-items:flex-end}
+.history-filters label{flex:1;min-width:0;font-size:.77rem;font-weight:750;color:var(--muted)}
+.history-filters select{display:block;width:100%;margin-top:4px;padding:8px 7px;color:var(--ink);font-weight:650;border:1px solid #d5a362;border-radius:9px;background:#ffe1b0;min-height:40px}
+.history-list{display:grid;gap:6px;margin-top:8px}
+.history-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.82fr) minmax(0,.84fr);gap:8px;align-items:center;background:#ffdea4;border:1px solid #e8ba74;border-radius:11px;padding:9px 10px}
+.history-row.best{border:2px solid #b16a19;background:#ffe6b5;padding:8px 9px}
+.history-row .date{font-size:.87rem;font-weight:800;line-height:1.2}
+.history-row .detail{display:block;color:var(--muted);font-size:.72rem;margin-top:3px}
+.history-row .metric{text-align:right;font-size:1.08rem;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.history-row .metric small{display:block;color:var(--muted);font-size:.66rem;font-weight:650}
+.history-note{font-size:.77rem;color:var(--muted);margin:10px 0 0}
+.history-empty{padding:12px 0;font-size:.87rem;color:var(--muted)}
+#historyMore{margin-top:8px}
+@media(max-width:390px){.history-row{grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr) minmax(0,.9fr);gap:5px;padding:8px 6px}.history-row .metric{font-size:.98rem}.history-row .date{font-size:.81rem}.history-row .detail{font-size:.68rem}.stat{padding:7px 5px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">±</div>Αριθμομαχίες</div><div class="top-actions"><button id="sound" class="ghost tiny" aria-label="Ήχος" aria-pressed="true">🔊</button><button id="back" class="ghost tiny" hidden>← Πίσω</button></div></header>
+<section id="home" class="screen">
+<div class="panel home"><h1>Πόσο γρήγορα<br>κάνεις πράξεις;</h1><p class="lead">Λύσε αριθμητικά σταυρόλεξα και δοκίμασε την ταχύτητά σου. Κάθε παρτίδα είναι διαφορετική.</p>
+<div class="hero-visual" aria-hidden="true"><span>7</span><span>×</span><span>4</span><span>=</span><span>?</span></div>
+<div class="section-label">Διάλεξε δυσκολία</div><div class="levels" id="levels"><button class="level" data-level="0" aria-pressed="false">Εύκολο<small>Βασικές πράξεις</small></button><button class="level" data-level="1" aria-pressed="true">Μέτριο<small>Και δυνάμεις</small></button><button class="level" data-level="2" aria-pressed="false">Δύσκολο<small>Ρίζες, κλάσματα</small></button></div>
+<button id="start" class="primary wide">Έναρξη παιχνιδιού →</button><div class="records" id="recordHome"></div></div>
+<div class="panel history-panel">
+<div class="history-head"><h2>🏆 Ιστορικό παρτίδων</h2><button id="historyToggle" class="ghost tiny" aria-expanded="false" aria-controls="historyBody">Προβολή ↓</button></div>
+<div id="historySummary" class="history-note"></div>
+<div id="historyBody" hidden>
+<div class="history-filters"><label for="historyLevel">Επίπεδο<select id="historyLevel"><option value="all">Όλα</option><option value="0">Εύκολο</option><option value="1">Μέτριο</option><option value="2">Δύσκολο</option></select></label><label for="historySort">Ταξινόμηση<select id="historySort"><option value="recent">Πιο πρόσφατα</option><option value="best">Καλύτερο σκορ</option></select></label></div>
+<div id="historyList" class="history-list"></div><button id="historyMore" class="ghost wide tiny" hidden>Περισσότερες παρτίδες ↓</button>
+<p class="history-note">Χρόνος ενεργού παιχνιδιού έως την τελευταία ολοκληρωμένη πίστα. Δεν περιλαμβάνει την αναμονή ανάμεσα στις πίστες.</p>
+<p class="history-note">Αποθήκευση αυτόματα, τοπικά σε αυτή τη συσκευή. Για το ίδιο σκορ στο ίδιο επίπεδο, μικρότερος χρόνος σημαίνει καλύτερη επίδοση.</p>
+</div></div>
+<div class="panel info"><div><h3>🧩 Σταυρόλεξο</h3><p>Τοποθέτησε όλους τους αριθμούς ώστε να ισχύουν οι εξισώσεις. Χωρίς χρονικό όριο.</p></div><div><h3>⏱️ Πράξεις</h3><p>Λύσε όσες περισσότερες μπορείς πριν λήξει ο χρόνος. 10 βαθμοί ανά σωστή απάντηση.</p></div></div>
+</section>
+<section id="play" class="screen" hidden>
+<div class="stats"><div class="stat"><small>Πίστα</small><strong id="stage">1</strong></div><div class="stat"><small>Βαθμολογία</small><strong id="score">0</strong></div><div class="stat"><small>Ρεκόρ</small><strong id="record">0</strong></div><div class="stat"><small>Χρόνος</small><strong id="elapsed">0′ 00″</strong></div></div>
+<div id="cross" class="panel" hidden><div class="stage-head"><h2>🧩 Σταυρόλεξο</h2><span id="leveltag" class="leveltag"></span></div><p class="hinttext">Άγγιξε ένα κενό και μετά έναν αριθμό (ή αντίστροφα). Άγγιξε ξανά έναν τοποθετημένο αριθμό για να τον επιστρέψεις.</p>
+<div class="gridwrap"><div id="board" class="board" aria-label="Αριθμητικό σταυρόλεξο"></div></div>
+<div class="banklabel"><span>Διαθέσιμοι αριθμοί</span><span id="fillCount"></span></div><div id="bank" class="bank" aria-label="Πλακίδια αριθμών"></div>
+<div class="actions"><button id="clear" class="ghost">↺ Καθαρισμός</button><button id="hint" class="accent">💡 Βοήθεια</button><button id="check" class="primary">Έλεγχος</button></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="crossNext" class="primary wide" hidden>Επόμενη πίστα →</button>
+</div>
+<div id="ready" class="panel" hidden><div class="stage-head"><h2>⏱️ Πράξεις ταχύτητας</h2><span class="leveltag" id="readyLevel"></span></div><div class="summary-score" id="readyTime"></div><p>Ο χρόνος ξεκινά μόνο όταν πατήσεις «Πάμε!». Οι αριθμοί που πληκτρολογείς καταχωρίζονται αυτόματα. Μπορείς να παραλείψεις πράξεις ή να αλλάξεις απαντήσεις. Σωστή απάντηση: +10 βαθμοί.</p><button id="speedStart" class="primary wide" style="margin-top:18px">Πάμε! →</button></div>
+<div id="speed" class="panel" hidden><div class="stage-head"><h2>⏱️ Πράξεις ταχύτητας</h2><span class="leveltag" id="answeredCount"></span></div>
+<div class="timerbox" id="timerbox"><strong id="time" aria-label="Χρόνος που απομένει">00:45</strong><div class="progress"><div id="timebar" style="width:100%"></div></div></div>
+<div class="question"><div class="qcount" id="qcount"></div><div class="expr" id="expression"></div><div><span class="ans empty" id="answer" aria-live="polite">;</span></div></div>
+<div id="keypad" class="keypad" aria-label="Αριθμητικό πληκτρολόγιο"></div>
+<div class="nav"><button id="prev" class="ghost">← Πίσω</button><button id="next" class="primary">Καταχώριση →</button><button id="skip" class="ghost">Παράλειψη →</button></div>
+<div id="dots" class="dots" aria-label="Επιλογή ερώτησης"></div><p style="font-size:.76rem;margin-top:8px">Πράσινο: έχεις καταχωρίσει απάντηση, όχι απαραίτητα σωστή.</p><button id="finish" class="ghost wide tiny" style="margin-top:12px">Ολοκλήρωση νωρίτερα</button>
+</div>
+<div id="result" class="panel" hidden><h2 id="resultTitle">Τέλος χρόνου!</h2><div class="summary-score" id="earned"></div><div class="results"><div class="resultbox good"><strong id="right"></strong><small>Σωστές</small></div><div class="resultbox bad"><strong id="wrong"></strong><small>Λάθος</small></div><div class="resultbox"><strong id="unanswered"></strong><small>Κενές</small></div></div><h3>Οι απαντήσεις σου</h3><div id="review" class="review"></div><button id="resultNext" class="primary wide">Επόμενο σταυρόλεξο →</button></div>
+<div class="footerlinks"><span>10 βαθμοί ανά σωστό κελί ή πράξη.</span><button id="quit" class="ghost tiny">Λήξη παιχνιδιού</button></div>
+</section>
+<div class="overlay" id="overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalText"></p><div class="actions"><button class="ghost" id="cancelModal">Ακύρωση</button><button class="primary" id="okModal">Εντάξει</button></div></div></div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const configs=[{name:"Εύκολο",seconds:60,count:20,eq:7,blanks:.47,max:35,grid:11},{name:"Μέτριο",seconds:50,count:24,eq:10,blanks:.56,max:75,grid:13},{name:"Δύσκολο",seconds:45,count:28,eq:13,blanks:.64,max:120,grid:13}];
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rand(0,a.length-1)];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+const key=(x,y)=>x+","+y;
+const parseKey=k=>k.split(",").map(Number);
+function poolFor(level){let max=configs[level].max,pool=[],maxAdd=[18,42,70][level],maxMul=[9,12,15][level];for(let a=1;a<=maxAdd;a++)for(let b=1;b<=maxAdd;b++){if(a+b<=max){pool.push({a,b,c:a+b,op:"+"});pool.push({a:a+b,b,c:a,op:"−"})}}for(let a=1;a<=maxMul;a++)for(let b=1;b<=maxMul;b++){if(a*b<=max){pool.push({a,b,c:a*b,op:"×"});pool.push({a:a*b,b,c:a,op:"÷"})}}return pool;}
+const pools=configs.map((_,i)=>poolFor(i));const poolIndex=pools.map(pool=>{let m=new Map;for(const e of pool)for(let i=0;i<3;i++){let k=i+":"+[e.a,e.b,e.c][i];if(!m.has(k))m.set(k,[]);m.get(k).push(e)}return m});
+function generateCross(level,stage=1){
+ const cfg=configs[level], target=Math.min(cfg.eq+Math.floor((stage-1)/6),level===0?9:level===1?12:14);
+ let best=null;
+ for(let attempt=0;attempt<42;attempt++){
+   let map=new Map, equations=[];
+   const elems=e=>[e.a,e.op,e.b,"=",e.c];
+   function add(x,y,d,e){let cells=elems(e),numbers=[];for(let i=0;i<5;i++){let k=key(x+(d===0?i:0),y+(d===1?i:0));if(!map.has(k))map.set(k,{v:cells[i],dirs:new Set([d])});else map.get(k).dirs.add(d);if(i%2===0)numbers.push(k)}equations.push({...e,keys:numbers});}
+   add(0,0,rand(0,1),pick(pools[level]));
+   function fits(x,y,d,shared){
+      let ks=Array.from({length:5},(_,i)=>key(x+(d===0?i:0),y+(d===1?i:0)));
+      const own=new Set(ks);let intersections=0;
+      for(let i=0;i<5;i++){let k=ks[i],c=map.get(k);if(c){if(k!==shared||i%2!==0||c.dirs.has(d)||typeof c.v!=="number")return false;intersections++;continue}
+       let [u,v]=parseKey(k);for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let near=key(u+dx,v+dy);if(map.has(near)&&!own.has(near))return false}
+      }
+      let [ex,ey]=parseKey(ks[4]);if(map.has(key(x-(d===0?1:0),y-(d===1?1:0)))||map.has(key(ex+(d===0?1:0),ey+(d===1?1:0))))return false;
+      let pts=[...map.keys(),...ks].map(parseKey),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return intersections===1&&Math.max(...xs)-Math.min(...xs)+1<=cfg.grid&&Math.max(...ys)-Math.min(...ys)+1<=cfg.grid
+   }
+   while(equations.length<target){
+     let choices=[];
+     for(let [k,c] of map){if(typeof c.v!=="number"||c.dirs.size!==1)continue;let d=c.dirs.has(0)?1:0,[x,y]=parseKey(k);for(let i=0;i<3;i++){let options=poolIndex[level].get(i+":"+c.v);if(!options?.length)continue;let u=x-(d===0?2*i:0),v=y-(d===1?2*i:0);if(fits(u,v,d,k))choices.push({u,v,d,options})}}
+     if(!choices.length)break;
+     let {u,v,d,options}=pick(choices);add(u,v,d,pick(options));
+   }
+   if(!best||equations.length>best.equations.length)best={map,equations};if(equations.length>=target)break;
+ }
+ let {map,equations}=best;let numbers=[...map].filter(([k,c])=>typeof c.v==="number").map(([k])=>k);
+ // A blank is accepted only if all blanks can be solved from equations with exactly one unknown.
+ // Positive operands make each basic operation invertible, so this also proves uniqueness.
+ function solvable(blanks){let unknown=new Set(blanks);let progress=true;while(unknown.size&&progress){progress=false;for(let e of equations){let u=e.keys.filter(k=>unknown.has(k));if(u.length===1){unknown.delete(u[0]);progress=true}}}return unknown.size===0}
+ let blanks=new Set;let count=Math.min(equations.length,Math.round(numbers.length*cfg.blanks));
+ for(let k of shuffle(numbers)){if(blanks.size>=count)break;let trial=new Set([...blanks,k]);if(solvable(trial))blanks=trial}
+ let pts=[...map.keys()].map(parseKey),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let minX=Math.min(...xs),minY=Math.min(...ys),width=Math.max(...xs)-minX+1,height=Math.max(...ys)-minY+1;
+ return {map,equations,blanks:[...blanks],minX,minY,width,height,tiles:shuffle([...blanks].map(k=>map.get(k).v))};
+}
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+function genQuestion(level){
+ const n=(a,b)=>rand(a,b);const one=(s,r,html)=>({s,r,html:html||s});let a,b,c,d,k,t;
+ let types=level===0?[0,1,2,3,4,5,6]:level===1?[0,1,2,3,4,5,6,7,8,9,10,11,12]:[0,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19];
+ switch(pick(types)){
+ case 0:a=n(3,level===0?25:50);b=n(2,25);c=n(1,Math.min(a+b-1,15));return one(a+" + "+b+" − "+c,a+b-c);
+ case 1:a=n(2,10);b=n(2,9);return one(a+" × "+b,a*b);
+ case 2:a=n(2,level===0?6:9);b=n(2,7);c=n(2,level===0?4:6);return one(a+" × "+b+" × "+c,a*b*c);
+ case 3:a=n(2,10);b=n(2,12);return one(a*b+" ÷ "+a,b);
+ case 4:a=n(1,12);b=n(2,9);c=n(2,9);return one(a+" + "+b+" × "+c,a+b*c);
+ case 5:a=n(2,7);b=n(2,8);c=n(2,7);return one("("+a+" + "+b+") × "+c,(a+b)*c);
+ case 6:a=n(2,9);b=n(2,8);c=n(1,15);return one(a*b+" ÷ "+b+" + "+c,a+c);
+ case 7:a=n(3,12);b=n(2,a-1);return one(a+"² − "+b+"²",a*a-b*b);
+ case 8:b=n(2,4);a=n(Math.ceil(Math.sqrt(b**3)),12);return one(a+"² − "+b+"³",a*a-b**3);
+ case 9:a=n(4,12);b=n(2,5);c=n(2,Math.max(2,Math.floor(a*a/b)));return one(a+"² − ("+b+" × "+c+")",a*a-b*c);
+ case 10:a=n(2,5);b=n(2,9);return one(a+"³ + "+b,a**3+b);
+ case 11:a=n(2,10);b=n(2,8);return one("("+a+" + "+b+")²",(a+b)**2);
+ case 12:a=n(2,10);b=n(1,10);c=n(1,7);return one(a+"² + "+b+" × "+c,a*a+b*c);
+ case 13:a=n(2,15);b=n(2,12);return one("√"+a*a+" + "+b,a+b);
+ case 14:a=n(2,15);b=n(2,9);return one("√"+a*a+" × "+b,a*b);
+ case 15:a=n(2,10);b=n(2,10);c=n(1,Math.min(7,a+b*b-1));return one("√"+a*a+" + "+b+"² − "+c,a+b*b-c);
+ case 16:d=n(2,9);k=n(2,12);a=n(1,d*k-1);b=d*k-a;return one("("+a+"/"+d+") + ("+b+"/"+d+")",k,frac(a,d)+" + "+frac(b,d));
+ case 17:d=n(2,8);k=n(2,10);a=n(1,10);b=a+d*k;return one("("+b+"/"+d+") − ("+a+"/"+d+")",k,frac(b,d)+" − "+frac(a,d));
+ case 18:d=n(2,8);a=n(1,12);k=n(2,6);return one("("+a+"/"+d+") × "+(d*k),a*k,frac(a,d)+" × "+d*k);
+ case 19:d=n(2,8);a=n(2,9);b=n(1,d*a-1);c=d*a-b;return one("("+b+" + "+c+")/"+d,a,frac(b+" + "+c,d));
+ }
+}
+function questions(level,count){let arr=[],seen=new Set;while(arr.length<count){let q=genQuestion(level);if(!seen.has(q.s)){seen.add(q.s);arr.push(q)}}return arr}
+let level=1,stage=1,score=0,mode="home",puzzle=null,placements=new Map,locked=new Set,marks=new Map,selCell=null,selTile=null,solved=false,speedQ=[],answers=[],qi=0,deadline=0,interval=0,modalAction=null,sound=true,ctx=null;
+function getStorage(k,f){try{return JSON.parse(localStorage.getItem("arithmomachies."+k))??f}catch{return f}}
+function setStorage(k,v){try{localStorage.setItem("arithmomachies."+k,JSON.stringify(v));return true}catch{return false}}
+sound=getStorage("sound",true);level=Math.max(0,Math.min(2,Number(getStorage("level",1))||0));let records=getStorage("records",[0,0,0]);if(!Array.isArray(records)||records.length!==3)records=[0,0,0];
+function playTone(kind){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();let notes=kind==="success"?[440,587,740]:kind==="bad"?[240,185]:kind==="time"?[380,290,220]:[520];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.09;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.10,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.09)})}catch{}}
+function updateSound(){ $("sound").textContent=sound?"🔊":"🔇";$("sound").setAttribute("aria-pressed",String(sound))}
+let gameId=null,elapsedMs=0,clockStart=null,historyLimit=8,sessionHistory=[],storageFailed=false;
+function formatDuration(ms){let n=Math.max(0,Math.floor(ms/1000)),m=Math.floor(n/60),s=n%60;return m+"′ "+String(s).padStart(2,"0")+"″"}
+function elapsedAt(now=Date.now()){return elapsedMs+(clockStart===null?0:Math.max(0,now-clockStart))}
+function drawElapsed(){$("elapsed").textContent=formatDuration(elapsedAt())}
+function startClock(now=Date.now()){if(clockStart===null)clockStart=now;drawElapsed()}
+function stopClock(now=Date.now()){elapsedMs=elapsedAt(now);clockStart=null;drawElapsed()}
+function getHistory(){let h=getStorage("history",[]);if(!Array.isArray(h))h=[];let merged=new Map;for(let e of [...h,...sessionHistory])if(e&&typeof e.id==="string"&&Number.isInteger(e.level)&&e.level>=0&&e.level<3&&Number.isFinite(e.score)&&Number.isFinite(e.duration)&&e.duration>=0&&Number.isFinite(e.date)&&Number.isInteger(e.stage))merged.set(e.id,e);return [...merged.values()]}
+function saveCheckpoint(){
+ if(!gameId)return;
+ let e={id:gameId,date:Date.now(),level,score,duration:elapsedMs,stage};
+ let h=getHistory().filter(r=>r.id!==e.id);h.push(e);
+ sessionHistory=sessionHistory.filter(r=>r.id!==e.id);sessionHistory.push(e);
+ storageFailed=!setStorage("history",h);
+ renderHistory();
+}
+function renderHistory(){
+ const all=getHistory(),filter=$("historyLevel").value,sort=$("historySort").value;
+ $("historySummary").textContent=(all.length?all.length+" "+(all.length===1?"καταγεγραμμένη παρτίδα":"καταγεγραμμένες παρτίδες"):"Δεν υπάρχουν ακόμη καταγεγραμμένες παρτίδες.")+(storageFailed?" • Η αποθήκευση δεν είναι διαθέσιμη.":"");
+ const filtered=all.filter(e=>filter==="all"||String(e.level)===filter);
+ const compare=(a,b)=>b.score-a.score||a.duration-b.duration||b.date-a.date;
+ const bestByLevel=configs.map((_,i)=>all.filter(e=>e.level===i).sort(compare)[0]?.id);
+ filtered.sort(sort==="best"?compare:(a,b)=>b.date-a.date);
+ const list=$("historyList");list.innerHTML="";
+ if(!filtered.length){let empty=document.createElement("div");empty.className="history-empty";empty.textContent="Δεν υπάρχουν παρτίδες για αυτή την επιλογή.";list.appendChild(empty)}
+ for(let e of filtered.slice(0,historyLimit)){
+   let row=document.createElement("div");row.className="history-row"+(bestByLevel[e.level]===e.id?" best":"");
+   let when=document.createElement("div"),date=document.createElement("div"),details=document.createElement("span");
+   date.className="date";date.textContent=new Date(e.date).toLocaleDateString("el-GR",{day:"numeric",month:"short",year:"numeric"});
+   details.className="detail";details.textContent=new Date(e.date).toLocaleTimeString("el-GR",{hour:"2-digit",minute:"2-digit",hour12:false})+" · "+configs[e.level].name+" · "+e.stage+(e.stage===1?" πίστα":" πίστες")+(bestByLevel[e.level]===e.id?" · 🏅":"");
+   when.appendChild(date);when.appendChild(details);row.appendChild(when);
+   for(let [metric,label] of [[e.score,"βαθμοί"],[formatDuration(e.duration),"χρόνος"]]){let box=document.createElement("div");box.className="metric";box.textContent=metric;let small=document.createElement("small");small.textContent=label;box.appendChild(small);row.appendChild(box)}
+   list.appendChild(row);
+ }
+ $("historyMore").hidden=filtered.length<=historyLimit;
+}
+function updateRecords(){records[level]=Math.max(records[level]||0,score);setStorage("records",records);$("record").textContent=records[level];$("recordHome").textContent="Ρεκόρ "+configs[level].name.toLowerCase()+" επιπέδου: "+(records[level]||0)+" βαθμοί";}
+function stats(){$("stage").textContent=stage;$("score").textContent=score;updateRecords()}
+function show(m){mode=m;$("home").hidden=m!=="home";$("play").hidden=m==="home";$("back").hidden=m==="home";for(let id of ["cross","ready","speed","result"])$(id).hidden=m!==id;if(m!=="home"){stats();drawElapsed()}else renderHistory();window.scrollTo(0,0)}
+function choose(l){level=l;setStorage("level",l);document.querySelectorAll(".level").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.level)===l)));$("recordHome").textContent="Ρεκόρ "+configs[l].name.toLowerCase()+" επιπέδου: "+(records[l]||0)+" βαθμοί";}
+function begin(){stage=1;score=0;gameId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);elapsedMs=0;clockStart=null;playTone("tap");newCross()}
+function newCross(){puzzle=generateCross(level,stage);placements=new Map;locked=new Set;marks=new Map;selCell=null;selTile=null;solved=false;$("leveltag").textContent=configs[level].name;$("feedback").textContent="";$("feedback").className="feedback";$("crossNext").hidden=true;show("cross");drawCross();startClock()}
+function drawCross(){
+ let p=puzzle,board=$("board");board.style.setProperty("--cols",p.width);board.style.setProperty("--max-board",(p.width*47)+"px");
+ let font=p.width>11?"clamp(10px,2.9vw,20px)":p.width>9?"clamp(13px,4vw,22px)":"clamp(14px,4.6vw,24px)";board.style.setProperty("--cell-font",font);board.innerHTML="";
+ let used=new Set(placements.values());
+ for(let y=p.minY;y<p.minY+p.height;y++)for(let x=p.minX;x<p.minX+p.width;x++){let k=key(x,y),c=p.map.get(k),isBlank=p.blanks.includes(k);
+ let el=document.createElement(isBlank?"button":"div");el.className="cell";
+ if(!c)el.classList.add("spacer");
+ else if(!isBlank){el.textContent=c.v;if(typeof c.v==="string")el.classList.add("op")}
+ else {el.type="button";el.classList.add("blank");if(placements.has(k)){el.classList.add("filled");el.textContent=p.tiles[placements.get(k)]}else el.textContent="";if(selCell===k)el.classList.add("selected");if(marks.has(k))el.classList.add(marks.get(k));if(locked.has(k))el.classList.add("hinted");el.setAttribute("aria-label","Κελί "+(y-p.minY+1)+", "+(x-p.minX+1)+(placements.has(k)?" αριθμός "+p.tiles[placements.get(k)]:" κενό"));el.disabled=solved||locked.has(k);el.onclick=()=>cellClick(k);}
+ board.appendChild(el)}
+ let bank=$("bank");bank.innerHTML="";
+ p.tiles.forEach((n,i)=>{let b=document.createElement("button");b.type="button";b.className="tile"+(used.has(i)?" used":"")+(selTile===i?" selected":"");b.textContent=n;b.disabled=used.has(i)||solved;b.setAttribute("aria-label","Πλακίδιο "+n);b.onclick=()=>tileClick(i);bank.appendChild(b)});
+ $("fillCount").textContent=placements.size+" / "+p.blanks.length;$("clear").disabled=solved||placements.size===locked.size;$("hint").disabled=solved||locked.size>=p.blanks.length;$("check").disabled=solved||placements.size===0;
+}
+function resetMark(k){if(!locked.has(k))marks.delete(k)}
+function place(k,i){if(solved||locked.has(k))return;for(let [other,t] of placements)if(t===i&&other!==k){if(locked.has(other))return;placements.delete(other);resetMark(other)}placements.set(k,i);resetMark(k);selCell=null;selTile=null;$("feedback").textContent="";playTone("tap");drawCross()}
+function cellClick(k){if(solved||locked.has(k))return;if(selTile!==null){place(k,selTile);return}if(placements.has(k)){placements.delete(k);resetMark(k);selCell=k}else selCell=selCell===k?null:k;selTile=null;$("feedback").textContent="";drawCross()}
+function tileClick(i){if(solved)return;if(selCell!==null){place(selCell,i);return}selTile=selTile===i?null:i;drawCross()}
+function isCorrect(k){return placements.has(k)&&puzzle.tiles[placements.get(k)]===puzzle.map.get(k).v}
+function checkCross(){if(solved)return;let correct=0;for(let k of puzzle.blanks){if(isCorrect(k)){correct++;marks.set(k,"correct")}else if(placements.has(k))marks.set(k,"wrong");else marks.delete(k)}
+ if(correct===puzzle.blanks.length){solved=true;let points=(correct-locked.size)*10;score+=points;stopClock();saveCheckpoint();stats();$("feedback").className="feedback good";$("feedback").textContent="Μπράβο! +"+points+" βαθμοί"+(locked.size?" (χωρίς τα βοηθητικά κελιά)":"")+". Συνέχισε στην επόμενη πίστα."; $("crossNext").hidden=false;playTone("success")}
+ else {$("feedback").className="feedback bad";$("feedback").textContent=correct+" σωστά από "+puzzle.blanks.length+". Πράσινα σωστά, κόκκινα λάθος.";playTone("bad")}drawCross()}
+function giveHint(){if(solved)return;let eligible=puzzle.blanks.filter(k=>!locked.has(k)&&!isCorrect(k));if(!eligible.length){checkCross();return}let k=selCell&&eligible.includes(selCell)?selCell:pick(eligible);let needed=puzzle.map.get(k).v;
+ let i=puzzle.tiles.findIndex((v,i)=>v===needed&&![...placements.values()].includes(i));
+ if(i<0){let found=[...placements].find(([other,t])=>!locked.has(other)&&!isCorrect(other)&&puzzle.tiles[t]===needed);if(!found)return;i=found[1];placements.delete(found[0]);resetMark(found[0])}
+ placements.set(k,i);locked.add(k);marks.set(k,"correct");selCell=null;selTile=null;drawCross();$("feedback").className="feedback";$("feedback").textContent="Συμπληρώθηκε ένα κελί. Δεν δίνει βαθμούς.";playTone("tap");if(puzzle.blanks.every(isCorrect))checkCross()}
+function clearCross(){for(let k of [...placements.keys()])if(!locked.has(k)){placements.delete(k);marks.delete(k)}selCell=null;selTile=null;drawCross();$("feedback").textContent=""}
+function readySpeed(){stage++;$("readyTime").textContent=configs[level].seconds+"″";$("readyLevel").textContent=configs[level].name;show("ready")}
+function startSpeed(){speedQ=questions(level,configs[level].count);answers=Array(speedQ.length).fill("");qi=0;deadline=Date.now()+configs[level].seconds*1000;show("speed");drawSpeed();startClock(deadline-configs[level].seconds*1000);tick();clearInterval(interval);interval=setInterval(tick,100);playTone("tap")}
+function tick(){if(mode!=="speed")return;let remaining=Math.max(0,deadline-Date.now()),secs=Math.ceil(remaining/1000);$("time").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");$("timebar").style.width=(remaining/(configs[level].seconds*1000)*100)+"%";$("timerbox").classList.toggle("urgent",secs<=10);if(remaining<=0)endSpeed(true)}
+function drawSpeed(){let q=speedQ[qi];$("qcount").textContent="Πράξη "+(qi+1)+" / "+speedQ.length;$("expression").innerHTML=q.html+' <span>=</span>';$("answer").textContent=answers[qi]||"?";$("answer").classList.toggle("empty",!answers[qi]);$("answeredCount").textContent=answers.filter(v=>v!=="").length+" / "+answers.length+" απαντήσεις";$("prev").disabled=qi===0;$("next").textContent=qi===answers.length-1?"Τελευταία →":"Καταχώριση →";$("skip").disabled=qi===answers.length-1;let dots=$("dots");dots.innerHTML="";answers.forEach((a,i)=>{let b=document.createElement("button");b.className="dot"+(a!==""?" entered":"")+(qi===i?" active":"");b.textContent=i+1;b.setAttribute("aria-label","Πράξη "+(i+1)+(a!==""?", απαντημένη":""));b.onclick=()=>jump(i);dots.appendChild(b)})}
+function activeSpeed(){if(mode!=="speed")return false;if(Date.now()>=deadline){endSpeed(true);return false}return true}
+function enterDigit(d){if(!activeSpeed())return;let a=answers[qi];if(d==="del")a=a.slice(0,-1);else if(d==="clear")a="";else if(a.length<5)a=(a==="0"?"":a)+d;answers[qi]=a;drawSpeed()}
+function jump(i){if(!activeSpeed())return;qi=Math.max(0,Math.min(answers.length-1,i));drawSpeed()}
+function forward(){if(!activeSpeed())return;if(qi<answers.length-1)jump(qi+1);else{let first=answers.findIndex(a=>a==="");if(first>=0)jump(first);else endSpeed(false)}}
+function endSpeed(timed){if(mode!=="speed")return;clearInterval(interval);interval=0;if(!$("overlay").hidden)closeModal();let right=0,wrong=0,empty=0;speedQ.forEach((q,i)=>{if(answers[i]==="")empty++;else if(Number(answers[i])===q.r)right++;else wrong++});let points=right*10;score+=points;stopClock(timed?Math.min(Date.now(),deadline):Date.now());saveCheckpoint();show("result");$("resultTitle").textContent=timed?"Τέλος χρόνου!":"Ολοκλήρωσες την πίστα!";$("earned").textContent="+"+points+" βαθμοί";$("right").textContent=right;$("wrong").textContent=wrong;$("unanswered").textContent=empty;let review=$("review");review.innerHTML="";speedQ.forEach((q,i)=>{let ok=answers[i]!==""&&Number(answers[i])===q.r;let row=document.createElement("div");row.className="reviewrow "+(ok?"ok":answers[i]!==""?"no":"");row.innerHTML='<span>'+q.html+' = <b>'+q.r+'</b></span><span class="chosen">'+(ok?'✓ '+answers[i]:answers[i]===""?"—":'✗ '+answers[i])+'</span>';review.appendChild(row)});playTone(timed?"time":right>0?"success":"bad")}
+function openModal(title,txt,fn,ok="Εντάξει"){$("modalTitle").textContent=title;$("modalText").textContent=txt;$("okModal").textContent=ok;modalAction=fn;$("overlay").hidden=false;$("cancelModal").focus()}
+function closeModal(){$("overlay").hidden=true;modalAction=null}
+function requestQuit(){openModal("Λήξη παιχνιδιού;","Συνολικοί βαθμοί: "+score+". Το σκορ και ο χρόνος έως την τελευταία ολοκληρωμένη πίστα έχουν καταγραφεί. Η μη ολοκληρωμένη πίστα θα χαθεί.",()=>{clearInterval(interval);interval=0;clockStart=null;gameId=null;show("home");choose(level)},"Ναι, έξοδος")}
+$("levels").onclick=e=>{let b=e.target.closest("[data-level]");if(b)choose(+b.dataset.level)};
+$("start").onclick=begin;$("sound").onclick=()=>{sound=!sound;setStorage("sound",sound);updateSound();if(sound)playTone("tap")};$("back").onclick=requestQuit;$("quit").onclick=requestQuit;$("clear").onclick=clearCross;$("check").onclick=checkCross;$("hint").onclick=giveHint;$("crossNext").onclick=readySpeed;$("speedStart").onclick=startSpeed;$("prev").onclick=()=>jump(qi-1);$("next").onclick=forward;$("skip").onclick=()=>jump(qi+1);$("finish").onclick=()=>openModal("Ολοκλήρωση πίστας;","Θα βαθμολογηθούν οι απαντήσεις που έχεις ήδη καταχωρίσει.",()=>endSpeed(false),"Ολοκλήρωση");$("resultNext").onclick=()=>{stage++;newCross()};$("cancelModal").onclick=closeModal;$("okModal").onclick=()=>{let fn=modalAction;closeModal();if(fn)fn()};
+["1","2","3","4","5","6","7","8","9","clear","0","del"].forEach(k=>{let b=document.createElement("button");b.textContent=k==="clear"?"C":k==="del"?"⌫":k;b.className=k==="clear"||k==="del"?"edit":"";b.setAttribute("aria-label",k==="clear"?"Καθαρισμός":k==="del"?"Διαγραφή":k);b.onclick=()=>enterDigit(k);$("keypad").appendChild(b)});
+document.addEventListener("keydown",e=>{if(!$("overlay").hidden){if(e.key==="Escape")closeModal();return}if(mode!=="speed"||e.ctrlKey||e.altKey||e.metaKey)return;if(/^[0-9]$/.test(e.key)){e.preventDefault();enterDigit(e.key)}else if(e.key==="Backspace"||e.key==="Delete"){e.preventDefault();enterDigit(e.key==="Delete"?"clear":"del")}else if(e.key==="Enter"&&!e.repeat){e.preventDefault();forward()}else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();jump(qi+(e.key==="ArrowLeft"?-1:1))}});
+$("historyToggle").onclick=()=>{let body=$("historyBody"),open=body.hidden;body.hidden=!open;$("historyToggle").textContent=open?"Απόκρυψη ↑":"Προβολή ↓";$("historyToggle").setAttribute("aria-expanded",String(open));if(open){historyLimit=8;renderHistory()}};
+$("historyLevel").onchange=$("historySort").onchange=()=>{historyLimit=8;renderHistory()};
+$("historyMore").onclick=()=>{historyLimit+=12;renderHistory()};
+document.addEventListener("visibilitychange",()=>{if(mode==="speed")tick();if(mode==="home")renderHistory()});
+window.addEventListener("storage",e=>{if(e.key==="arithmomachies.history"&&mode==="home")renderHistory()});
+setInterval(()=>{if(clockStart!==null)drawElapsed()},500);
+updateSound();choose(level);renderHistory();
+</script>
+</body></html>
