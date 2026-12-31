@@ -4,7 +4,7 @@
 // Δεν πειράζει caches άλλων εφαρμογών του ίδιου GitHub Pages λογαριασμού.
 const scope = self.registration.scope;
 const prefix = "arithmomachies:" + scope + ":";
-const CACHE = prefix + "v2";
+const CACHE = prefix + "v2-qr-725cdb1ad6";
 const url = path => new URL(path, scope).href;
 const ROOT = url("./");
 const INDEX = url("./index.html");
